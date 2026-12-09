@@ -1,0 +1,9 @@
+{
+  "name": "Project Upgrade RPG Fitness Tracker",
+  "short_name": "Project Upgrade",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d111b",
+  "theme_color": "#111522",
+  "description": "A sustainable, quest-based fitness and habit tracker."
+}

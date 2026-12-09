@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111522">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Project Upgrade">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Project Upgrade</title>
+<style>
+:root{color-scheme:dark;--bg:#0d111b;--panel:#171e2d;--panel2:#1d2638;--line:#2b3850;--muted:#9aa8bd;--text:#f2f5fb;--gold:#f2c66d;--mint:#76d6b1;--blue:#83b7ff;--purple:#b6a0ff;--red:#e58b91}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#293550 0%,#111827 42%,var(--bg) 76%);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;border:0;cursor:pointer} .shell{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 14px}.brand{font-size:12px;letter-spacing:.19em;color:var(--gold);font-weight:800}.subbrand{font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:3px}.iconbtn{background:#202a3c;border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#26344c,#192438 58%,#292342);border:1px solid #40516c;border-radius:23px;padding:20px;margin-bottom:14px;box-shadow:0 18px 45px #0005}
+.hero:after{content:"✦";position:absolute;right:18px;top:2px;font-size:112px;color:#f2c66d12;pointer-events:none}
+.hero-kicker{color:var(--gold);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.hero h1{font-size:25px;line-height:1.12;margin:8px 0 6px;max-width:80%}.hero p{color:#c1cde0;margin:0 0 17px;font-size:13px}
+.levelrow{display:flex;justify-content:space-between;align-items:end;margin-bottom:7px}.level{font-weight:800}.level small{color:var(--muted);font-weight:500}.xp{font-size:12px;color:var(--gold);font-variant-numeric:tabular-nums}.bar{height:9px;border-radius:99px;background:#0b1120;overflow:hidden;border:1px solid #ffffff12}.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c9944c,#f6d98c);border-radius:99px;transition:width .3s}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 10px}.sectionhead h2{font-size:15px;letter-spacing:.04em;margin:0}.sectionhead span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#171f2e;border:1px solid var(--line);border-radius:16px;padding:13px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:21px;margin-top:5px}.stat .mini{font-size:11px;color:var(--muted);margin-top:2px}
+.card{background:linear-gradient(145deg,#1b2536,#151d2b);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:10px}.quest{display:flex;gap:12px;align-items:center}.qicon{width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#2b3548;display:grid;place-items:center;font-size:20px}.qbody{flex:1;min-width:0}.qtitle{font-weight:700;font-size:14px}.qdesc{color:var(--muted);font-size:11px;margin-top:3px}.reward{color:var(--gold);font-size:11px;white-space:nowrap;margin-top:6px;font-weight:700}.check{width:31px;height:31px;border-radius:10px;border:1px solid #52627a;background:#202b3d;display:grid;place-items:center;font-size:17px;flex:0 0 auto}.quest.done{opacity:.65}.quest.done .check{background:#285b4b;border-color:#4b9d7e;color:#d7fff0}.quest.done .qtitle{text-decoration:line-through}
+.cycle{display:flex;align-items:center;justify-content:space-between;gap:12px}.cycle h3{font-size:14px;margin:0 0 3px}.cycle p{font-size:11px;color:var(--muted);margin:0}.cyclecount{font-size:19px;font-weight:800;color:var(--gold);white-space:nowrap}
+.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.action{background:#2b3c57;border:1px solid #4b6386;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:700}.action.secondary{background:#202a3a;border-color:var(--line);color:#cbd6e7}.action:active,.iconbtn:active{transform:scale(.98)}
+.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#111827ed;backdrop-filter:blur(18px);border-top:1px solid #29364a;display:flex;justify-content:center;gap:5px}.nav button{flex:1;max-width:150px;background:transparent;color:#8190a8;padding:8px 4px;border-radius:12px;font-size:10px}.nav button b{display:block;font-size:19px;font-weight:500;margin-bottom:1px}.nav button.active{background:#26334a;color:var(--gold)}
+.page{display:none}.page.active{display:block}.muted{color:var(--muted)}.achievement{display:flex;gap:12px;align-items:center}.medal{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#2b2b42;font-size:22px}.locked{filter:grayscale(1);opacity:.48}.achievement strong{font-size:13px}.achievement p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.logitem{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2a3548;font-size:12px}.logitem:last-child{border:0}.logitem span:last-child{color:var(--gold);white-space:nowrap}
+.notice{border:1px solid #675633;background:#302a1d;color:#e9d6a7;border-radius:14px;padding:12px;font-size:11px;margin-top:12px}
+.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:end;justify-content:center;z-index:20;padding:12px}.modalback.show{display:flex}.modal{width:min(100%,520px);background:#1a2435;border:1px solid #455571;border-radius:22px;padding:19px;box-shadow:0 20px 60px #0009}.modal h3{margin:0 0 7px}.modal p{color:var(--muted);font-size:12px}.modal input{width:100%;background:#0f1725;border:1px solid #43516a;border-radius:12px;padding:12px;color:white;margin:8px 0 13px}
+.small{font-size:11px;color:var(--muted)}.empty{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(min-width:600px){.shell{padding-left:24px;padding-right:24px}.hero{padding:25px}.hero h1{font-size:30px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div><div class="brand">PROJECT UPGRADE</div><div class="subbrand">YOUR TRAINING ARC STARTS HERE</div></div><button class="iconbtn" id="settingsBtn" aria-label="Settings">⚙</button></header>
+<main>
+<section class="page active" id="home">
+<div class="hero">
+<div class="hero-kicker">✦ Adventurer profile</div><h1 id="heroTitle">The next version of you.</h1><p>Small actions. Real progress. No perfect days required.</p>
+<div class="levelrow"><div class="level">LEVEL <span id="levelNum">1</span> <small>· <span id="rankName">Novice</span></small></div><div class="xp"><span id="xpNum">0</span> / <span id="nextXp">100</span> XP</div></div><div class="bar"><i id="xpBar"></i></div>
+</div>
+<div class="sectionhead"><h2>CHARACTER ATTRIBUTES</h2><span>Built through consistency</span></div>
+<div class="grid" id="stats"></div>
+<div class="sectionhead"><h2>TODAY'S QUESTS</h2><span id="todayLabel"></span></div>
+<div id="dailyQuests"></div>
+<div class="sectionhead"><h2>YOUR 8-DAY EXPEDITION</h2><span id="cycleLabel"></span></div>
+<div class="card">
+<div class="cycle"><div><h3>Strength training</h3><p>Build strength through repeatable sessions.</p></div><div class="cyclecount" id="strengthCount">0/3</div></div><div class="bar" style="margin-top:10px"><i id="strengthBar" style="background:linear-gradient(90deg,#6698df,#a8c9ff)"></i></div>
+<div class="cycle" style="margin-top:16px"><div><h3>Cardio & movement</h3><p>Running, cycling, brisk walks, or sport.</p></div><div class="cyclecount" id="cardioCount">0/2</div></div><div class="bar" style="margin-top:10px"><i id="cardioBar" style="background:linear-gradient(90deg,#4baf91,#9de7c7)"></i></div>
+<div class="actionrow"><button class="action" data-log="strength">＋ Log strength</button><button class="action" data-log="cardio">＋ Log cardio</button></div>
+</div>
+<div class="notice">Recovery counts. A planned rest day is a good decision, not a missed quest. Your progress never goes backwards.</div>
+</section>
+<section class="page" id="quests">
+<div class="hero"><div class="hero-kicker">✦ Quest board</div><h1>Progress is earned in the ordinary days.</h1><p>Daily quests refresh each day. Expedition quests follow your 8-day cycle.</p></div>
+<div class="sectionhead"><h2>DAILY QUESTS</h2><span>One reward per quest, per day</span></div><div id="dailyQuests2"></div>
+<div class="sectionhead"><h2>EXPEDITION QUESTS</h2><span>8-day cycle</span></div>
+<div id="expeditionQuests"></div>
+</section>
+<section class="page" id="character">
+<div class="hero"><div class="hero-kicker">✦ Character sheet</div><h1 id="characterName">Novice adventurer</h1><p>Your attributes grow from the actions you repeat—not from how you look on a particular day.</p><div class="levelrow"><div class="level">LEVEL <span id="levelNum2">1</span></div><div class="xp"><span id="xpNum2">0</span> total XP</div></div><div class="bar"><i id="xpBar2"></i></div></div>
+<div class="sectionhead"><h2>ATTRIBUTES</h2><span>Lifetime progression</span></div><div id="stats2" class="grid"></div>
+<div class="sectionhead"><h2>YOUR ADVENTURER'S CODE</h2></div><div class="card"><strong>Consistency over intensity.</strong><p class="small">You don't lose progress when life gets busy. You don't need to earn food or rest. You can always return with the next small action.</p></div>
+</section>
+<section class="page" id="achievements">
+<div class="hero"><div class="hero-kicker">✦ Hall of milestones</div><h1>Proof that you showed up.</h1><p>Achievements unlock as you build experience in real life.</p></div><div id="achievementList"></div>
+</section>
+<section class="page" id="journal">
+<div class="hero"><div class="hero-kicker">✦ Adventure log</div><h1>Your story so far.</h1><p>A record of actions taken, not days judged.</p></div><div class="card"><div class="sectionhead" style="margin-top:0"><h2>RECENT EVENTS</h2><span id="logCount">0 events</span></div><div id="eventLog"></div></div>
+</section>
+</main>
+</div>
+<nav class="nav">
+<button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="quests"><b>⚔</b>Quests</button><button data-page="character"><b>♙</b>Character</button><button data-page="achievements"><b>✧</b>Rewards</button><button data-page="journal"><b>▤</b>Log</button>
+</nav>
+<div class="modalback" id="modalBack"><div class="modal"><h3 id="modalTitle">Settings</h3><p id="modalText"></p><input id="modalInput" type="text" placeholder="Your character name"><div class="actionrow"><button class="action secondary" id="cancelModal">Cancel</button><button class="action" id="saveModal">Save</button></div></div></div>
+<script>
+const KEY='projectUpgradeSave_v1';
+const daily=[
+ {id:'fuel',icon:'🍲',title:'Fuel yourself consistently',desc:'Give yourself regular, satisfying meals. No food rules or calorie targets.',xp:15,stat:'Vitality'},
+ {id:'move',icon:'🏃',title:'Move or deliberately recover',desc:'Do some intentional movement—or choose recovery when that is what you need.',xp:15,stat:'Endurance'},
+ {id:'sleep',icon:'🌙',title:'Protect your recovery',desc:'Make a choice that supports your sleep and energy.',xp:15,stat:'Discipline'},
+ {id:'prepare',icon:'🧭',title:'Set up future you',desc:'One small bit of preparation that makes the next day easier.',xp:10,stat:'Discipline'}
+];
+const expedition=[
+ {id:'strength',icon:'⚒️',title:'Strength training',desc:'Complete up to 3 strength sessions this cycle.',target:3,xp:35,stat:'Strength'},
+ {id:'cardio',icon:'🏹',title:'Cardio & movement',desc:'Complete up to 2 intentional cardio sessions this cycle.',target:2,xp:25,stat:'Endurance'},
+ {id:'prep',icon:'🥘',title:'Prepare a few easy meals',desc:'Make future meals easier at least once this cycle.',target:1,xp:20,stat:'Vitality'},
+ {id:'courage',icon:'🗺️',title:'Explore beyond your comfort zone',desc:'Try an activity, reach out, or take one small social step.',target:1,xp:30,stat:'Courage'}
+];
+const statIcons={Strength:'⚔️',Endurance:'🏃',Vitality:'🍃',Discipline:'🛡️',Courage:'🔥'};
+let state=load();
+function today(){return new Date().toLocaleDateString('en-CA')}
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s)return s}catch(e){}return {name:'Adventurer',xp:0,stats:{Strength:0,Endurance:0,Vitality:0,Discipline:0,Courage:0},dailyDate:today(),dailyDone:[],cycleStart:today(),cycle:{strength:0,cardio:0,prep:0,courage:0},cycleRewards:[],events:[],unlocked:[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function dayDiff(a,b){return Math.floor((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)}
+function sync(){if(state.dailyDate!==today()){state.dailyDate=today();state.dailyDone=[]}
+ if(dayDiff(state.cycleStart,today())>=8){state.cycleStart=today();state.cycle={strength:0,cardio:0,prep:0,courage:0};state.cycleRewards=[]}
+}
+function level(){return Math.floor(state.xp/100)+1}
+function rank(){let l=level();return l<3?'Novice':l<5?'Apprentice':l<8?'Pathfinder':l<12?'Veteran':'Elite'}
+function award(xp,stat,label){state.xp+=xp;state.stats[stat]=(state.stats[stat]||0)+xp;state.events.unshift({date:today(),label,xp});state.events=state.events.slice(0,60);checkAchievements();save();render()}
+function checkAchievements(){let tests=[
+ ['first_step','First Step','Complete your first quest.','🌱',state.xp>=15],
+ ['getting_stronger','Getting Stronger','Log 3 strength sessions.','⚒️',state.events.filter(e=>e.label.startsWith('Strength session')).length>=3],
+ ['moving_forward','Moving Forward','Log 5 cardio sessions.','🏃',state.events.filter(e=>e.label.startsWith('Cardio session')).length>=5],
+ ['level_three','A New Chapter','Reach level 3.','📜',level()>=3],
+ ['showing_up','Showing Up','Earn 500 XP.','🌟',state.xp>=500],
+ ['brave_beginning','Brave Beginning','Complete a comfort-zone quest.','🔥',state.events.some(e=>e.label.includes('comfort zone'))]
+];tests.forEach(t=>{if(t[4]&&!state.unlocked.includes(t[0])){state.unlocked.push(t[0]);state.events.unshift({date:today(),label:'Achievement unlocked: '+t[1],xp:0})}})}
+function completeDaily(id){if(state.dailyDone.includes(id))return;let q=daily.find(x=>x.id===id);state.dailyDone.push(id);award(q.xp,q.stat,q.title)}
+function logCycle(id){let q=expedition.find(x=>x.id===id);if(state.cycle[id]>=q.target)return;state.cycle[id]++;award(q.xp,q.stat,q.title+' completed');}
+function statHTML(){return Object.keys(statIcons).map(s=>`<div class="stat"><div class="stat-top"><span>${statIcons[s]} ${s}</span><span>✦</span></div><strong>${state.stats[s]||0}</strong><div class="mini">attribute XP</div></div>`).join('')}
+function dailyHTML(){return daily.map(q=>{let done=state.dailyDone.includes(q.id);return `<div class="card"><div class="quest ${done?'done':''}"><div class="qicon">${q.icon}</div><div class="qbody"><div class="qtitle">${q.title}</div><div class="qdesc">${q.desc}</div><div class="reward">＋${q.xp} XP · ${q.stat}</div></div><button class="check" data-daily="${q.id}" ${done?'disabled':''}>${done?'✓':'＋'}</button></div></div>`}).join('')}
+function expHTML(){return expedition.map(q=>{let n=state.cycle[q.id]||0,done=n>=q.target;return `<div class="card"><div class="quest ${done?'done':''}"><div class="qicon">${q.icon}</div><div class="qbody"><div class="qtitle">${q.title}</div><div class="qdesc">${q.desc}</div><div class="reward">${n}/${q.target} · +${q.xp} XP each completion</div></div><button class="check" data-cycle="${q.id}" ${done?'disabled':''}>${done?'✓':'＋'}</button></div></div>`}).join('')}
+function render(){sync();let l=level(),progress=state.xp%100;document.getElementById('levelNum').textContent=l;document.getElementById('levelNum2').textContent=l;document.getElementById('rankName').textContent=rank();document.getElementById('characterName').textContent=state.name;document.getElementById('xpNum').textContent=progress;document.getElementById('xpNum2').textContent=state.xp;document.getElementById('nextXp').textContent=100;document.getElementById('xpBar').style.width=progress+'%';document.getElementById('xpBar2').style.width=progress+'%';document.getElementById('stats').innerHTML=statHTML();document.getElementById('stats2').innerHTML=statHTML();document.getElementById('dailyQuests').innerHTML=dailyHTML();document.getElementById('dailyQuests2').innerHTML=dailyHTML();document.getElementById('expeditionQuests').innerHTML=expHTML();document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});let d=dayDiff(state.cycleStart,today());document.getElementById('cycleLabel').textContent=`Day ${Math.min(d+1,8)} of 8`;document.getElementById('strengthCount').textContent=(state.cycle.strength||0)+'/3';document.getElementById('cardioCount').textContent=(state.cycle.cardio||0)+'/2';document.getElementById('strengthBar').style.width=((state.cycle.strength||0)/3*100)+'%';document.getElementById('cardioBar').style.width=((state.cycle.cardio||0)/2*100)+'%';document.getElementById('achievementList').innerHTML=achievementsHTML();document.getElementById('eventLog').innerHTML=state.events.length?state.events.slice(0,25).map(e=>`<div class="logitem"><span><b>${e.label}</b><br><span class="muted">${e.date}</span></span><span>${e.xp?'+ '+e.xp+' XP':'Milestone'}</span></div>`).join(''):'<div class="empty">Your story begins with your first quest.</div>';document.getElementById('logCount').textContent=state.events.length+' events';save()}
+function achievementsHTML(){let all=[['first_step','First Step','Complete your first quest.','🌱'],['getting_stronger','Getting Stronger','Log 3 strength sessions.','⚒️'],['moving_forward','Moving Forward','Log 5 cardio sessions.','🏃'],['level_three','A New Chapter','Reach level 3.','📜'],['showing_up','Showing Up','Earn 500 XP.','🌟'],['brave_beginning','Brave Beginning','Complete a comfort-zone quest.','🔥']];return all.map(a=>{let yes=state.unlocked.includes(a[0]);return `<div class="card achievement ${yes?'':'locked'}"><div class="medal">${a[3]}</div><div><strong>${a[1]} ${yes?'✓':'🔒'}</strong><p>${a[2]}</p></div></div>`}).join('')}
+document.addEventListener('click',e=>{let d=e.target.closest('[data-daily]');if(d)completeDaily(d.dataset.daily);let c=e.target.closest('[data-cycle]');if(c)logCycle(c.dataset.cycle);let l=e.target.closest('[data-log]');if(l)logCycle(l.dataset.log);let nav=e.target.closest('[data-page]');if(nav){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===nav.dataset.page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b===nav));window.scrollTo(0,0)}});
+const back=document.getElementById('modalBack'),input=document.getElementById('modalInput');
+document.getElementById('settingsBtn').onclick=()=>{document.getElementById('modalTitle').textContent='Adventurer settings';document.getElementById('modalText').textContent='Choose a character name. Your progress is stored in this browser on this device.';input.value=state.name;back.classList.add('show')};
+document.getElementById('cancelModal').onclick=()=>back.classList.remove('show');
+document.getElementById('saveModal').onclick=()=>{state.name=input.value.trim()||'Adventurer';save();back.classList.remove('show');render()};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
